@@ -1,0 +1,53 @@
+# Lab 11 - Deployment and LLM-Assisted Workflow
+
+## Dataset Information
+- Dataset: bank.csv
+- Total records: 4521
+- Columns used: age, balance, y
+
+## LLM-Assisted EDA
+Prompt: I have a pandas DataFrame named df with columns age, balance (in euros), and y (yes/no). Give simple pandas code to count missing values in these columns and count zero balances. Should I remove zero balances? Explain your cleaning advice in two sentences.
+
+The LLM suggested checking missing values using isna().sum() and counting zero balances using balance == 0.
+
+## Independent Verification
+- Missing age values: 0
+- Missing balance values: 0
+- Missing y values: 0
+- Zero balances: 357
+- Independently verified missing balance values: 0
+- Independently verified zero balances: 357
+- Records after cleaning: 4521
+
+Zero balances were kept because they are valid customer account balances. Only rows with missing required values were removed.
+
+## Model Training
+- Model: Logistic Regression
+- Features: age and balance
+- Training records: 3616
+- Testing records: 905
+- Test accuracy: 0.885 (88.5%)
+- Saved model: logistic_model.joblib
+
+## Test Case 1
+- Age: 35
+- Balance: 1000
+- Prediction: [ENTER YOUR STREAMLIT RESULT]
+- Subscription probability: [ENTER YOUR STREAMLIT RESULT]
+
+## Test Case 2
+- Age: 50
+- Balance: 0
+- Prediction: [ENTER YOUR STREAMLIT RESULT]
+- Subscription probability: [ENTER YOUR STREAMLIT RESULT]
+
+## Reflection
+
+1. Why save the fitted pipeline instead of only the classifier?
+The pipeline saves both the StandardScaler and Logistic Regression model. This ensures new customer data receives the same scaling before prediction.
+
+2. What does subscription probability represent?
+It represents the model's estimated probability that a customer will subscribe to the bank's term deposit.
+
+3. How was the LLM suggestion verified, and why keep zero balances?
+The suggested counts were checked independently using pandas count() and filtering. Both checks matched. Zero balances are valid values, so they should not automatically be removed.
